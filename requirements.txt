@@ -1,6 +1,8 @@
+streamlit
 #Utilities
 numpy
 pandas
+watchdog
 
 # FACE RECOGNITION
 scikit-learn
@@ -14,8 +16,6 @@ bcrypt
 
 segno
 pillow
-
-streamlit
 
 librosa
 resemblyzer
