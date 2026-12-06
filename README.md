@@ -1,83 +1,201 @@
-# Attend AI
+# 🎓 Attend AI – Multimodal AI Classroom Attendance Platform
 
-**AI-Powered Classroom Attendance System** built with Python and Streamlit, combining **face recognition** and **voice recognition** for fast, automated attendance tracking.
-
-## Live Demo
-
-**[Launch Attend AI Live App](https://attend-ai-priya.streamlit.app)**
+An intelligent, full-stack AI classroom attendance platform built with **Python** and **Streamlit** that automates student check-in and classroom roll call using **Face Recognition** and **Voice Recognition**. Attend AI provides separate Student and Teacher portals, QR/invite-code enrollment, cloud database persistence, and session-wise attendance analytics through an interactive web interface.
 
 ---
 
-## Features
+## 🚀 Live Demo
 
-### Student Portal
-- **Face ID Login & Registration**: Sign in using camera-based face recognition; new students can register their face profile and optional voice profile.
-- **QR & Join-Code Enrollment**: Join classes instantly by scanning a teacher's QR code or opening the invite link (`?join-code=...`).
-- **Attendance Dashboard**: View enrolled courses and track attended vs. total classes.
+🔗 **Live Application:**
+https://attend-ai-priya.streamlit.app
 
-### Teacher Portal
-- **Subject Management**: Create courses and share class invite links and QR codes (`Segno`).
-- **Multi-Photo Face Attendance**: Upload or capture classroom photos to detect and mark multiple students present simultaneously using `dlib` 128-D face embeddings and a `scikit-learn` linear SVM classifier.
-- **Voice Attendance**: Run speaker-verified roll call from classroom audio using `Resemblyzer` voice embeddings and `Librosa` audio segmentation.
-- **Attendance Records**: Review session-by-session attendance summaries.
+🔗 **GitHub Repository:**
+https://github.com/priyam-max/AttendAI
 
 ---
 
-## Tech Stack
+## ✨ Features
 
-- **Frontend / Framework**: Python, Streamlit
-- **Face Recognition**: `dlib`, `face_recognition_models`, `scikit-learn` (Linear SVC)
-- **Voice Recognition**: `resemblyzer`, `librosa`
-- **Database & Auth**: Supabase (PostgreSQL), `bcrypt`
-- **Utilities**: `numpy`, `pandas`, `pillow`, `segno`
+### 🧑‍🎓 Student Portal
+- **Face ID Login & Registration** using camera capture
+- **New Profile Onboarding** with face embedding extraction and optional voice enrollment
+- **Instant Course Enrollment** via join code or scanned QR link (`?join-code=...`)
+- **Personal Attendance Dashboard** showing enrolled subjects and attended vs. total classes
+- **Course Unenrollment** with real-time database updates
+
+### 👩‍🏫 Teacher Portal
+- **Secure Authentication** with `bcrypt` password hashing for teacher registration and login
+- **Subject Management** to create courses and track enrolled students & total classes
+- **QR & Link Sharing** to generate scannable QR codes and shareable join links for students
+- **Multi-Photo Face Attendance** to upload or capture multiple classroom photos and mark all detected students present in one scan
+- **Voice-Based Attendance** to process bulk classroom audio and identify speakers automatically
+- **Attendance Records** with session-by-session summaries and present/total counts
+
+### 🧠 AI & Biometric Pipelines
+- **128-D Face Embeddings** extracted using `dlib` frontal face detector, 68-landmark shape predictor, and ResNet face recognition model
+- **Linear SVM Classifier** (`Scikit-learn`) trained on enrolled student face embeddings with balanced class weights
+- **Speaker Embeddings** generated using `Resemblyzer` (`VoiceEncoder`)
+- **Audio Segmentation** at 16 kHz using `Librosa` (`top_db=30`) with cosine/dot-product similarity matching
+
+### ☁️ Cloud Hosting & Persistence
+- **Supabase (PostgreSQL)** for storing students, teachers, subjects, enrollments, embeddings, and attendance logs
+- **Streamlit Community Cloud** deployment for live public access
 
 ---
 
-## Project Structure
+## 🛠️ Tech Stack
 
-```text
-AttendAI/
-├── app.py                     # Main Streamlit entry point & routing
-├── assets/
-│   └── logo.png               # Attend AI app logo
-├── requirements.txt           # Python dependencies
-└── src/
-    ├── components/            # Header, footer, cards, and modals/dialogs
-    ├── database/              # Supabase client config & DB helpers
-    ├── pipelines/             # Face & voice recognition AI pipelines
-    ├── screens/               # Home, Student, and Teacher screens
-    └── ui/                    # Global layout & styling
+### Frontend & UI
+- Python
+- Streamlit
+- Custom CSS & HTML Components
+
+### Face Recognition AI
+- `dlib` (`dlib-bin`)
+- `face_recognition_models`
+- `scikit-learn` (Linear SVC)
+- Pillow (PIL) & NumPy
+
+### Voice Recognition AI
+- `resemblyzer`
+- `librosa`
+- NumPy
+
+### Database & Security
+- Supabase (PostgreSQL)
+- `bcrypt`
+
+### Utilities & Deployment
+- `segno` (QR Code Generation)
+- `pandas`
+- Streamlit Community Cloud
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    U[User: Student / Teacher] --> UI[Streamlit Web Interface]
+    UI --> SP[Student Portal]
+    UI --> TP[Teacher Portal]
+
+    SP --> FP[Face Pipeline: dlib 128-D + Linear SVM]
+    SP --> VP[Voice Pipeline: Resemblyzer + Librosa]
+    TP --> FP
+    TP --> VP
+    TP --> QR[QR Share: Segno]
+
+    FP --> DB[(Supabase PostgreSQL)]
+    VP --> DB
+    SP --> DB
+    TP --> DB
 ```
 
 ---
 
-## Run Locally
+## 📁 Project Structure
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/priyam-max/AttendAI.git
-   cd AttendAI
-   ```
-
-2. **Create a virtual environment & install dependencies**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-3. **Configure Supabase secrets**
-   Create `.streamlit/secrets.toml`:
-   ```toml
-   SUPABASE_URL = "your-supabase-url"
-   SUPABASE_KEY = "your-supabase-key"
-   ```
-
-4. **Start the app**
-   ```bash
-   streamlit run app.py
-   ```
+```text
+AttendAI/
+├── assets/
+│   └── logo.png
+├── src/
+│   ├── components/
+│   │   ├── dialog_add_photo.py
+│   │   ├── dialog_attendance_results.py
+│   │   ├── dialog_auto_enroll.py
+│   │   ├── dialog_create_subject.py
+│   │   ├── dialog_enroll.py
+│   │   ├── dialog_share_subject.py
+│   │   ├── dialog_voice_attendance.py
+│   │   ├── footer.py
+│   │   ├── header.py
+│   │   └── subject_card.py
+│   ├── database/
+│   │   ├── config.py
+│   │   └── db.py
+│   ├── pipelines/
+│   │   ├── face_pipeline.py
+│   │   └── voice_pipeline.py
+│   ├── screens/
+│   │   ├── home_screen.py
+│   │   ├── student_screen.py
+│   │   └── teacher_screen.py
+│   └── ui/
+│       └── base_layout.py
+├── app.py
+├── requirements.txt
+└── README.md
+```
 
 ---
 
-Created by **Priya**
+## ⚙️ Installation & Setup
+
+### Clone the Repository
+```bash
+git clone https://github.com/priyam-max/AttendAI.git
+cd AttendAI
+```
+
+### Create Virtual Environment & Install Dependencies
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Configure Secrets
+Create a `.streamlit/secrets.toml` file in the root directory:
+```toml
+SUPABASE_URL = "your_supabase_project_url"
+SUPABASE_KEY = "your_supabase_anon_or_service_key"
+```
+
+### Run the Application
+```bash
+streamlit run app.py
+```
+
+Open:
+```text
+http://localhost:8501
+```
+
+---
+
+## 🎯 Key Learnings
+
+Through this project, I gained practical experience in:
+- Multimodal AI Integration (Face & Voice Recognition)
+- 128-D Feature Embeddings & SVM Classification (`dlib` + `Scikit-learn`)
+- Audio Signal Processing & Speaker Verification (`Librosa` + `Resemblyzer`)
+- Role-Based Authentication & `bcrypt` Password Hashing
+- Cloud PostgreSQL Integration with Supabase
+- QR Code Generation & Query-Parameter Auto-Enrollment
+- Full-Stack Streamlit Deployment on Streamlit Community Cloud
+
+---
+
+## 🚀 Future Enhancements
+
+- Live Classroom Video Stream Attendance
+- Exportable CSV / PDF Attendance Reports
+- Automated Low-Attendance Email Alerts
+- Anti-Spoofing / Liveness Detection for Face ID
+- Multi-Section & Semester Analytics Dashboard
+
+---
+
+## 👩‍💻 Author
+
+- **Priya M**
+- Electronics & Communication Engineering
+- Bangalore Institute of Technology
+
+---
+
+## 📜 License
+
+This project is developed for educational, learning, and portfolio purposes.
